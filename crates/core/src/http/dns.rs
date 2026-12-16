@@ -27,7 +27,7 @@ use reqwest::dns::{Addrs, Name, Resolve, Resolving};
 const REFRESH_INTERVAL: Duration = Duration::from_millis(250);
 
 /// Addresses not seen in a lookup for this long are dropped.
-const ADDR_TTL: Duration = Duration::from_secs(300);
+const ADDR_TTL: Duration = Duration::from_mins(5);
 
 /// Most addresses remembered per host.
 const MAX_ADDRS: usize = 64;

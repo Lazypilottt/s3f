@@ -301,7 +301,7 @@ mod tests {
         }
         assert_eq!(w.threshold(), MIN_THRESHOLD);
         for _ in 0..WINDOW {
-            w.record(Duration::from_secs(60));
+            w.record(Duration::from_mins(1));
         }
         assert_eq!(w.threshold(), MAX_THRESHOLD);
     }

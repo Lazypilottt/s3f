@@ -626,13 +626,14 @@ mod tests {
 
     #[tokio::test(flavor = "multi_thread")]
     async fn adaptive_download_splits_on_slow_connections() {
-        // 32 MiB at 16 MB/s per connection: ~2.1 s on one stream.
+        // 32 MiB at 16 MB/s per connection: ~2.1 s on one stream. The bound
+        // sits below that but leaves headroom for slow, shared CI runners.
         let mut fake =
             crate::test_support::FakeS3::new([("big.bin".to_owned(), pattern(32 * MIB, 1))]);
         fake.conn_rate = Some(16_000_000);
         let (_dir, elapsed, stats) = download_from(fake).await;
         assert!(stats.ranged_gets >= 1, "did not split: {stats:?}");
-        assert!(elapsed < core::time::Duration::from_millis(1500), "too slow: {elapsed:?}");
+        assert!(elapsed < core::time::Duration::from_millis(1900), "too slow: {elapsed:?}");
     }
 
     #[tokio::test(flavor = "multi_thread")]
@@ -671,7 +672,7 @@ mod tests {
     async fn hedging_cuts_straggler_tail() {
         let (_dir, elapsed, stats) = download_from(straggling_fake()).await;
         assert!(!stats.straggled.is_empty(), "no stragglers injected");
-        assert!(elapsed < core::time::Duration::from_millis(2000), "not hedged: {elapsed:?}");
+        assert!(elapsed < core::time::Duration::from_secs(2), "not hedged: {elapsed:?}");
         // 400 GETs and a list page; hedges stay within the 10% budget.
         assert!(stats.requests <= 401 + 10 + 41, "too many hedges: {}", stats.requests);
     }

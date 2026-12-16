@@ -116,7 +116,7 @@ impl Default for RetryPolicy {
             max_delay: Duration::from_secs(30),
             max_retries: 5,
             hedge: true,
-            stall_timeout: Duration::from_secs(60),
+            stall_timeout: Duration::from_mins(1),
         }
     }
 }
@@ -163,7 +163,7 @@ mod tests {
         assert_eq!(policy.base_delay, Duration::from_millis(100));
         assert_eq!(policy.max_delay, Duration::from_secs(30));
         assert!(policy.hedge);
-        assert_eq!(policy.stall_timeout, Duration::from_secs(60));
+        assert_eq!(policy.stall_timeout, Duration::from_mins(1));
     }
 
     #[test]

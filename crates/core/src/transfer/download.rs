@@ -106,6 +106,7 @@ pub(crate) async fn download_single(
     let size = loop {
         match stream_to_file(resp, &mut file).await? {
             Ok(size) => break size,
+            #[cfg_attr(not(feature = "tracing"), allow(unused_variables))]
             Err(e) if attempt < config.retry.max_retries => {
                 maybe_warn!(key = %key, attempt, error = %e, "download interrupted, restarting");
                 file.set_len(0).await?;
@@ -433,6 +434,7 @@ async fn download_part(ctx: &DownloadCtx, job: DownloadPartJob) -> Result<()> {
                 )));
             },
             None => {},
+            #[cfg_attr(not(feature = "tracing"), allow(unused_variables))]
             Some(e) if attempt < ctx.config.retry.max_retries => {
                 maybe_warn!(
                     key = %ctx.key, part = job.number, resume_at = next, attempt, error = %e,
