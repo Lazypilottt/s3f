@@ -1,9 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/banner-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="public/banner-cream.svg">
-    <img alt="s3f — S3 ops, but fearlessly fast" src="public/banner-cream.svg" width="800">
-  </picture>
+  <img src="public/banner.svg" alt="s3f: S3 ops, but fearlessly fast" width="100%">
 </p>
 
 <p align="center">
